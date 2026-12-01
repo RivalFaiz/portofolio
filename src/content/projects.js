@@ -43,12 +43,12 @@ export const projects = [
       id: [
         'Colimp.id berisi soal olimpiade matematika tingkat universitas dari banyak sumber. Ada ONMIPA-PT dari 2011 sampai 2026, soal asli IMC sejak 1994, soal seleksi dan pelatnas IMC Indonesia, sampai soal pilihan dari buku seperti Berkeley Problems in Mathematics dan Putnam. Totalnya sekarang lebih dari 3.200 soal, dan banyak di antaranya sudah lengkap dengan pembahasan.',
         'Selain soal, ada database 1.295 medali ONMIPA-PT dari bidang matematika, fisika, kimia, dan biologi. Medali itu milik 898 orang dari 60 universitas, dan dari data inilah situsnya menyusun klasemen universitas per tahun maupun sepanjang masa.',
-        'Yang paling saya syukuri, Colimp.id sekarang tidak hanya saya isi sendiri. Pengguna bisa menulis solusi, mengusulkan soal, atau melaporkan kesalahan, dan sudah lebih dari 350 solusi yang mereka ketik. Datanya disimpan di PostgreSQL lewat Supabase, dan situs ini juga saya ajukan sebagai HKI untuk syarat kelulusan.',
+        'Yang paling saya syukuri, Colimp.id sekarang tidak hanya saya isi sendiri. Pengguna bisa menulis solusi, mengusulkan soal, atau melaporkan kesalahan, dan sudah lebih dari 350 solusi yang mereka ketik. Datanya disimpan di PostgreSQL lewat Supabase, dan situs ini juga saya ajukan sebagai HKI untuk syarat kelulusan. Saya juga mengelola akun @aduhmath untuk membagikan soal-soal olimpiade sekaligus mengenalkan Colimp.id kepada lebih banyak orang.',
       ],
       en: [
         'Colimp.id collects university-level maths olympiad problems from many sources, including ONMIPA-PT from 2011 to 2026, the original IMC problems since 1994, the Indonesian IMC selection and training camp problems, and curated problems from books such as Berkeley Problems in Mathematics and the Putnam. It now holds more than 3,200 problems, many of them with full solutions.',
         'Alongside the problems there is a database of 1,295 ONMIPA-PT medals in mathematics, physics, chemistry and biology. They belong to 898 people from 60 universities, and the site uses this data to build yearly and all-time university standings.',
-        'What I am most grateful for is that I no longer fill Colimp.id on my own. Users can write solutions, propose problems or report mistakes, and they have typed more than 350 solutions so far. The data lives in PostgreSQL on Supabase, and I also registered the site as intellectual property (HKI) for my graduation requirements.',
+        'What I am most grateful for is that I no longer fill Colimp.id on my own. Users can write solutions, propose problems or report mistakes, and they have typed more than 350 solutions so far. The data lives in PostgreSQL on Supabase, and I also registered the site as intellectual property (HKI) for my graduation requirements. I also run the @aduhmath account, where I share olympiad problems and introduce Colimp.id to more people.',
       ],
     },
     tools: ['PostgreSQL', 'Supabase', 'JavaScript'],

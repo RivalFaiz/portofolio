@@ -72,21 +72,19 @@ export const experience = [
     period: { id: 'Sampai sekarang', en: 'Present' },
     location: '',
     summary: {
-      id: 'Hingga saat ini saya aktif mengajar matematika untuk siswa SD sampai SMA, dengan fokus utama pada persiapan olimpiade. Selain itu, saya juga mengajar persiapan TKA dan SNBT serta membagikan soal-soal olimpiade melalui akun @aduhmath.',
-      en: 'I still teach mathematics to students from primary to senior high school, with a focus on mathematics olympiad preparation. I also teach exam preparation such as TKA and SNBT, and share olympiad problems on the @aduhmath account.',
+      id: 'Hingga saat ini saya aktif mengajar matematika untuk siswa SD sampai SMA, dengan fokus utama pada persiapan olimpiade. Selain itu, saya juga mengajar persiapan TKA dan SNBT.',
+      en: 'I still teach mathematics to students from primary to senior high school, with a focus on mathematics olympiad preparation. I also teach exam preparation such as TKA and SNBT.',
     },
     points: {
       id: [
         'Mengajar olimpiade matematika untuk jenjang SD, SMP, dan SMA, mulai dari penguatan konsep dasar hingga latihan soal tingkat kompetisi.',
         'Mengajar persiapan TKA dan SNBT dengan menekankan pemahaman konsep terlebih dahulu, kemudian dilanjutkan dengan strategi pengerjaan soal.',
         'Membimbing adik tingkat di Undip yang mengalami kesulitan pada mata kuliah matematika.',
-        'Membuat konten soal olimpiade matematika untuk akun @aduhmath.',
       ],
       en: [
         'Teach mathematics olympiad to primary, junior and senior high school students, from the basic concepts to competition-level practice.',
         'Teach exam preparation such as TKA and SNBT, focusing on understanding the concepts and on strategies for answering questions.',
         'Tutor junior students at Undip in a range of mathematics courses.',
-        'Create mathematics olympiad problems and content on the @aduhmath account.',
       ],
     },
     skills: [],
