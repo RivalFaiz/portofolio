@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Warna & font tema — dipakai lewat class Tailwind: bg-paper, text-ink, text-muted, text-accent, border-rule, bg-band, bg-frame, font-serif, font-sans */
+@theme {
+  --color-paper: #fdfcfa;
+  --color-ink: #1c1b19;
+  --color-muted: #6d6a64;
+  --color-accent: #1f3a5f;
+  --color-rule: #e6e2db;
+  --color-highlight: #dfe6ef;
+  --color-band: #eef2f7;
+  --color-frame: #e8edf3;
+  --color-navy: #16263d;
+  --color-gold: #b39262;
+  --color-gold-soft: #efe4d2;
+
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Biru lembut untuk semua tombol utama (gradasi halus, tidak terlalu gelap) */
+@utility bg-blue-soft {
+  background-image: linear-gradient(135deg, #4a7fb8 0%, #2f5f95 100%);
+}
+
+/* Muncul halus sekali saat halaman dibuka (satu-satunya animasi di bagian atas) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

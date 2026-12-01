@@ -1,0 +1,4 @@
+relationship Penjualan_Kalender
+	fromColumn: Penjualan.Tanggal
+	toColumn: Kalender.Tanggal
+

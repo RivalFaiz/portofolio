@@ -1,0 +1,188 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tabelRugi",
+  "position": {
+    "x": 24,
+    "y": 466,
+    "z": 12,
+    "width": 616,
+    "height": 238,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Penjualan"
+                    }
+                  },
+                  "Property": "Segmen"
+                }
+              },
+              "queryRef": "Penjualan.Segmen",
+              "nativeQueryRef": "Segmen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Penjualan"
+                    }
+                  },
+                  "Property": "Produk"
+                }
+              },
+              "queryRef": "Penjualan.Produk",
+              "nativeQueryRef": "Produk"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Penjualan"
+                    }
+                  },
+                  "Property": "Kelompok Diskon"
+                }
+              },
+              "queryRef": "Penjualan.Kelompok Diskon",
+              "nativeQueryRef": "Kelompok Diskon"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Penjualan"
+                    }
+                  },
+                  "Property": "Transaksi Rugi"
+                }
+              },
+              "queryRef": "Penjualan.Transaksi Rugi",
+              "nativeQueryRef": "Transaksi Rugi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Penjualan"
+                    }
+                  },
+                  "Property": "Kerugian"
+                }
+              },
+              "queryRef": "Penjualan.Kerugian",
+              "nativeQueryRef": "Kerugian"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Penjualan"
+                  }
+                },
+                "Property": "Kerugian"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Transaksi yang rugi'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

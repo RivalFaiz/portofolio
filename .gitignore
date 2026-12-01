@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Internship (PKL) source files: internal company data, never publish
+PKL/
+
+# Model hasil training (besar, bisa dibuat ulang dari notebook)
+*.pt
+
+# CV berisi nomor HP - jangan di-upload
+CV/
+
+# Dokumen pribadi di root (nomor registrasi TOEFL) dan folder yang tidak terkait
+17 TOEFL M. RIVAL FAIZ FATUROHMAN.pdf
+New folder/
+
+# Cache Power BI Desktop
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

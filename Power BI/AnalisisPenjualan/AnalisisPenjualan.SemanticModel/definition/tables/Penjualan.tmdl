@@ -1,0 +1,209 @@
+table Penjualan
+	lineageTag: 63b1282f-fb3e-4f5a-a223-b8d36aefab75
+
+	/// Penjualan bersih setelah diskon.
+	measure 'Total Penjualan' = SUM ( Penjualan[Penjualan] )
+		formatString: \$#,0
+		displayFolder: Ukuran
+		lineageTag: 6310fa59-7805-441d-86f9-1691148902ae
+
+	/// Penjualan bersih dikurangi HPP.
+	measure 'Total Profit' = SUM ( Penjualan[Profit] )
+		formatString: \$#,0
+		displayFolder: Ukuran
+		lineageTag: 96fb200d-5bb9-4a4d-bd44-94109de7584e
+
+	/// Profit dibagi penjualan bersih.
+	measure 'Margin Profit' = DIVIDE ( [Total Profit], [Total Penjualan] )
+		formatString: 0.0%
+		displayFolder: Ukuran
+		lineageTag: daf37a0f-6afa-4661-a39a-351c16e21301
+
+	/// Nilai diskon yang diberikan.
+	measure 'Total Diskon' = SUM ( Penjualan[Diskon] )
+		formatString: \$#,0
+		displayFolder: Ukuran
+		lineageTag: 0eafbc51-67e1-4e22-8c02-a25cd8cd0df9
+
+	/// Diskon dibagi penjualan kotor.
+	measure 'Persentase Diskon' = DIVIDE ( [Total Diskon], SUM ( Penjualan[Penjualan Kotor] ) )
+		formatString: 0.0%
+		displayFolder: Ukuran
+		lineageTag: 399aee45-5699-412d-8572-ba30b01aae05
+
+	/// Jumlah unit yang terjual.
+	measure 'Total Unit' = SUM ( Penjualan[Unit Terjual] )
+		formatString: #,0
+		displayFolder: Ukuran
+		lineageTag: 243205e0-12bd-4b8c-8788-d803228cb450
+
+	/// Banyaknya baris transaksi.
+	measure 'Jumlah Transaksi' = COUNTROWS ( Penjualan )
+		formatString: #,0
+		displayFolder: Ukuran
+		lineageTag: ac15e799-0aa2-42ca-a812-50a393581255
+
+	/// Transaksi dengan profit negatif.
+	measure 'Transaksi Rugi' = CALCULATE ( COUNTROWS ( Penjualan ), Penjualan[Profit] < 0 )
+		formatString: #,0
+		displayFolder: Ukuran
+		lineageTag: 5ce73286-7da6-4628-96f1-87779b3366e7
+
+	/// Total profit negatif dari transaksi yang rugi.
+	measure Kerugian = CALCULATE ( [Total Profit], Penjualan[Profit] < 0 )
+		formatString: \$#,0
+		displayFolder: Ukuran
+		lineageTag: b4f62fb6-683f-46c6-9e55-2819c287899c
+
+	/// Kontribusi terhadap total profit pada filter yang dipilih.
+	measure 'Porsi Profit' = DIVIDE ( [Total Profit], CALCULATE ( [Total Profit], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Ukuran
+		lineageTag: 94b52241-922f-4105-bc6d-a55704096ddf
+
+	/// Penjualan pada bulan sebelumnya.
+	measure 'Penjualan Bulan Lalu' = CALCULATE ( [Total Penjualan], DATEADD ( Kalender[Tanggal], -1, MONTH ) )
+		formatString: \$#,0
+		displayFolder: Ukuran
+		lineageTag: fdad8d89-0e14-4b0b-93ed-4d2b5641dfff
+
+	/// Perubahan penjualan dibanding bulan sebelumnya.
+	measure 'Pertumbuhan Penjualan' = DIVIDE ( [Total Penjualan] - [Penjualan Bulan Lalu], [Penjualan Bulan Lalu] )
+		formatString: 0.0%
+		displayFolder: Ukuran
+		lineageTag: e7926921-416c-41de-9abd-faf2dd2cefee
+
+	column Segmen
+		dataType: string
+		lineageTag: 8e117caf-68a0-42af-9c5b-1b7d68e34c4e
+		summarizeBy: none
+		sourceColumn: Segmen
+
+	column Negara
+		dataType: string
+		lineageTag: 84c7bee3-dce9-4560-9525-4189bbc3ec19
+		summarizeBy: none
+		sourceColumn: Negara
+
+	column Produk
+		dataType: string
+		lineageTag: 7146dded-77c5-4a03-b410-2a5e74a0b30e
+		summarizeBy: none
+		sourceColumn: Produk
+
+	column 'Kelompok Diskon'
+		dataType: string
+		lineageTag: e9cb2af2-0d7c-454c-a829-5ebf9ec864a0
+		summarizeBy: none
+		sourceColumn: Kelompok Diskon
+		sortByColumn: 'Urutan Diskon'
+
+	column 'Urutan Diskon'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb88f793-ed25-4f77-972a-af8b3f04514b
+		summarizeBy: none
+		sourceColumn: Urutan Diskon
+
+	column 'Unit Terjual'
+		dataType: double
+		formatString: #,0
+		lineageTag: 4011213b-f58b-4ee2-b9cc-540bc7d1b19f
+		summarizeBy: sum
+		sourceColumn: Unit Terjual
+
+	column 'Harga Produksi'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: a85f72fa-0f9f-4c13-b9fd-2186e81fc302
+		summarizeBy: none
+		sourceColumn: Harga Produksi
+
+	column 'Harga Jual'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 17973bdd-3006-40ed-9bd1-f9feb7e1577c
+		summarizeBy: none
+		sourceColumn: Harga Jual
+
+	column 'Penjualan Kotor'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 8fbede61-ec7f-4282-baa2-1fdc2d57ae9f
+		summarizeBy: sum
+		sourceColumn: Penjualan Kotor
+
+	column Diskon
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 2002c199-b3d6-448c-805b-f31798884565
+		summarizeBy: sum
+		sourceColumn: Diskon
+
+	column Penjualan
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 93fdcfcc-1546-4248-9df1-9509f7e8e781
+		summarizeBy: sum
+		sourceColumn: Penjualan
+
+	column HPP
+		dataType: double
+		formatString: \$#,0
+		lineageTag: c38d7a3f-844b-43b6-ae14-0f80272d8bb8
+		summarizeBy: sum
+		sourceColumn: HPP
+
+	column Profit
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 1096b0c3-4f67-40a5-bd99-005a06c6bd59
+		summarizeBy: sum
+		sourceColumn: Profit
+
+	column Tanggal
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f3b534d1-06a3-4df9-b0ad-a4fdad925b27
+		summarizeBy: none
+		sourceColumn: Tanggal
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Penjualan = m
+		mode: import
+		source =
+				let
+				    Sumber = Excel.Workbook(File.Contents("D:\Coding\portofolio\Power BI\FinancialSample.xlsx"), null, true),
+				    Lembar = Sumber{[Item="Sheet1", Kind="Sheet"]}[Data],
+				    Header = Table.PromoteHeaders(Lembar, [PromoteAllScalars = true]),
+				    NamaRapi = Table.TransformColumnNames(Header, Text.Trim),
+				    Pilih = Table.SelectColumns(NamaRapi, {"Segment", "Country", "Product", "Discount Band", "Units Sold",
+				        "Manufacturing Price", "Sale Price", "Gross Sales", "Discounts", "Sales", "COGS", "Profit", "Date"}),
+				    TeksRapi = Table.TransformColumns(Pilih, {{"Segment", Text.Trim}, {"Country", Text.Trim},
+				        {"Product", Text.Trim}, {"Discount Band", Text.Trim}}),
+				    Segmen = Table.TransformColumns(TeksRapi, {{"Segment", each Record.FieldOrDefault(
+				        [Government = "Pemerintah", Midmarket = "Menengah", #"Channel Partners" = "Mitra Channel",
+				         Enterprise = "Korporasi", #"Small Business" = "Usaha Kecil"], _, _)}}),
+				    Negara = Table.TransformColumns(Segmen, {{"Country", each Record.FieldOrDefault(
+				        [Canada = "Kanada", Germany = "Jerman", France = "Prancis", Mexico = "Meksiko",
+				         #"United States of America" = "Amerika Serikat"], _, _)}}),
+				    Diskon = Table.TransformColumns(Negara, {{"Discount Band", each Record.FieldOrDefault(
+				        [None = "Tanpa diskon", Low = "Rendah", Medium = "Sedang", High = "Tinggi"], _, _)}}),
+				    UrutanDiskon = Table.AddColumn(Diskon, "Urutan Diskon", each List.PositionOf(
+				        {"Tanpa diskon", "Rendah", "Sedang", "Tinggi"}, [Discount Band]), Int64.Type),
+				    GantiNama = Table.RenameColumns(UrutanDiskon, {{"Segment", "Segmen"}, {"Country", "Negara"},
+				        {"Product", "Produk"}, {"Discount Band", "Kelompok Diskon"}, {"Units Sold", "Unit Terjual"},
+				        {"Manufacturing Price", "Harga Produksi"}, {"Sale Price", "Harga Jual"}, {"Gross Sales", "Penjualan Kotor"},
+				        {"Discounts", "Diskon"}, {"Sales", "Penjualan"}, {"COGS", "HPP"}, {"Date", "Tanggal"}}),
+				    Tipe = Table.TransformColumnTypes(GantiNama, {{"Segmen", type text}, {"Negara", type text},
+				        {"Produk", type text}, {"Kelompok Diskon", type text}, {"Unit Terjual", type number},
+				        {"Harga Produksi", type number}, {"Harga Jual", type number}, {"Penjualan Kotor", type number},
+				        {"Diskon", type number}, {"Penjualan", type number}, {"HPP", type number}, {"Profit", type number},
+				        {"Tanggal", type date}})
+				in
+				    Tipe
+
+	annotation PBI_ResultType = Table
+

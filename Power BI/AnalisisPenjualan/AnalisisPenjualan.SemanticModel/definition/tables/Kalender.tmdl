@@ -1,0 +1,70 @@
+table Kalender
+	lineageTag: e7ccee16-426f-4b54-ad2c-83ce258cdeb1
+	dataCategory: Time
+
+	column Tanggal
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: de479938-1af6-40b1-a743-0c19f744a9dc
+		summarizeBy: none
+		sourceColumn: Tanggal
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tahun
+		dataType: int64
+		formatString: 0
+		lineageTag: 9865bfbf-daaa-493b-800d-634e88af4b95
+		summarizeBy: none
+		sourceColumn: Tahun
+
+	column 'No Bulan'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16f514dc-b581-44e5-bf33-f4292afadf8b
+		summarizeBy: none
+		sourceColumn: No Bulan
+
+	column Bulan
+		dataType: string
+		lineageTag: c6e9cd76-0dbd-46f6-812a-f9fd3ab6a0f2
+		summarizeBy: none
+		sourceColumn: Bulan
+		sortByColumn: 'No Bulan'
+
+	column 'Bulan Tahun'
+		dataType: string
+		lineageTag: 21b0e23d-0bd8-4efc-a756-9292ceaa44d0
+		summarizeBy: none
+		sourceColumn: Bulan Tahun
+		sortByColumn: 'Urutan Bulan'
+
+	column 'Urutan Bulan'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35ba4fc8-3011-4b90-828f-39e2cfba05ed
+		summarizeBy: none
+		sourceColumn: Urutan Bulan
+
+	partition Kalender = m
+		mode: import
+		source =
+				let
+				    Awal = #date(2013, 9, 1),
+				    Akhir = #date(2014, 12, 31),
+				    Tanggal = List.Dates(Awal, Duration.Days(Akhir - Awal) + 1, #duration(1, 0, 0, 0)),
+				    Tabel = Table.FromList(Tanggal, Splitter.SplitByNothing(), type table [Tanggal = date]),
+				    NamaBulan = {"Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"},
+				    Tahun = Table.AddColumn(Tabel, "Tahun", each Date.Year([Tanggal]), Int64.Type),
+				    NoBulan = Table.AddColumn(Tahun, "No Bulan", each Date.Month([Tanggal]), Int64.Type),
+				    Bulan = Table.AddColumn(NoBulan, "Bulan", each NamaBulan{[No Bulan] - 1}, type text),
+				    BulanTahun = Table.AddColumn(Bulan, "Bulan Tahun", each [Bulan] & " " & Text.From([Tahun]), type text),
+				    Urutan = Table.AddColumn(BulanTahun, "Urutan Bulan", each [Tahun] * 100 + [No Bulan], Int64.Type)
+				in
+				    Urutan
+
+	annotation PBI_ResultType = Table
+

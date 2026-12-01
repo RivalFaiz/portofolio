@@ -1,0 +1,15 @@
+Taruh foto pengalaman di folder yang sesuai (sama seperti Gambar/prestasi):
+
+  umc                    -> Manager, Math Specialist Division - Undip Mathematics Competition
+  asmat                  -> Head of Academic Division - ASMAT
+  asisten-analisis-real  -> Teaching Assistant, Real Analysis
+  asisten-alpro          -> Teaching Assistant, Programming Algorithms
+  lkmm-pd                -> Group Facilitator and Committee Member - LKMM-PD
+  tutor                  -> Mathematics Tutor
+
+Isi tiap folder:
+  1.jpg, 2.jpg, 3.jpg ...   foto kegiatan (urutan = urutan tampil, foto 1 jadi foto utama)
+  sertif.jpg                (opsional) sertifikat / SK
+  keterangan.png            (opsional) screenshot deskripsi dari LinkedIn, supaya penjelasannya bisa disesuaikan
+
+Folder yang tidak punya foto biarkan kosong saja.

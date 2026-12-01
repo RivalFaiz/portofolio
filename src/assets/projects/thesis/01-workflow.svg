@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="Outfit, Inter, 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#000" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1f3a5f"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="800" fill="#f7f6f3"/>
+  <rect width="1280" height="800" fill="url(#grid)"/>
+
+  <text x="640" y="118" text-anchor="middle" font-size="16" letter-spacing="4" fill="#1f3a5f" font-weight="600">SKRIPSI · ALUR PENELITIAN</text>
+  <text x="640" y="168" text-anchor="middle" font-size="34" fill="#1c1b19" font-weight="600">Neraca Bank di Bawah Regulasi NSFR</text>
+
+  <!-- 5 langkah -->
+  <g font-size="15" fill="#6d6a64">
+    <!-- 1 -->
+    <rect x="60" y="270" width="200" height="250" rx="22" fill="#fff" stroke="#e6e2db"/>
+    <circle cx="160" cy="320" r="22" fill="#1f3a5f"/><text x="160" y="326" text-anchor="middle" font-size="17" fill="#fff" font-weight="600">1</text>
+    <text x="160" y="380" text-anchor="middle" font-size="21" fill="#1c1b19" font-weight="600">Data</text>
+    <text x="160" y="415" text-anchor="middle">Data bank Indonesia</text>
+    <text x="160" y="438" text-anchor="middle">dari OJK</text>
+
+    <!-- 2 -->
+    <rect x="300" y="270" width="200" height="250" rx="22" fill="#fff" stroke="#e6e2db"/>
+    <circle cx="400" cy="320" r="22" fill="#1f3a5f"/><text x="400" y="326" text-anchor="middle" font-size="17" fill="#fff" font-weight="600">2</text>
+    <text x="400" y="380" text-anchor="middle" font-size="21" fill="#1c1b19" font-weight="600">Model PDB</text>
+    <text x="400" y="415" text-anchor="middle">Simpanan, kredit,</text>
+    <text x="400" y="438" text-anchor="middle">dan ekuitas</text>
+    <text x="400" y="472" text-anchor="middle" font-size="14" fill="#1f3a5f">risiko: selisih pendanaan NSFR</text>
+
+    <!-- 3 -->
+    <rect x="540" y="270" width="200" height="250" rx="22" fill="#fff" stroke="#e6e2db"/>
+    <circle cx="640" cy="320" r="22" fill="#1f3a5f"/><text x="640" y="326" text-anchor="middle" font-size="17" fill="#fff" font-weight="600">3</text>
+    <text x="640" y="380" text-anchor="middle" font-size="21" fill="#1c1b19" font-weight="600">Kalibrasi</text>
+    <text x="640" y="415" text-anchor="middle">Particle Swarm</text>
+    <text x="640" y="438" text-anchor="middle">Optimization</text>
+    <text x="640" y="480" text-anchor="middle" font-size="26" fill="#1c1b19" font-weight="600">1,74%</text>
+    <text x="640" y="502" text-anchor="middle" font-size="13">MAPE</text>
+
+    <!-- 4 -->
+    <rect x="780" y="270" width="200" height="250" rx="22" fill="#fff" stroke="#e6e2db"/>
+    <circle cx="880" cy="320" r="22" fill="#1f3a5f"/><text x="880" y="326" text-anchor="middle" font-size="17" fill="#fff" font-weight="600">4</text>
+    <text x="880" y="380" text-anchor="middle" font-size="21" fill="#1c1b19" font-weight="600">Kontrol optimal</text>
+    <text x="880" y="415" text-anchor="middle">Strategi untuk</text>
+    <text x="880" y="438" text-anchor="middle">penyesuaian NSFR</text>
+    <text x="880" y="472" text-anchor="middle" font-size="14" fill="#1f3a5f">disimulasikan di MATLAB</text>
+
+    <!-- 5 -->
+    <rect x="1020" y="270" width="200" height="250" rx="22" fill="#1f3a5f"/>
+    <circle cx="1120" cy="320" r="22" fill="#fff"/><text x="1120" y="326" text-anchor="middle" font-size="17" fill="#1f3a5f" font-weight="600">5</text>
+    <text x="1120" y="380" text-anchor="middle" font-size="21" fill="#fff" font-weight="600">Hasil</text>
+    <text x="1120" y="415" text-anchor="middle" fill="#dfe6ef">Rasio kredit terhadap</text>
+    <text x="1120" y="438" text-anchor="middle" fill="#dfe6ef">simpanan optimal</text>
+    <text x="1120" y="484" text-anchor="middle" font-size="30" fill="#fff" font-weight="600">89,35%</text>
+  </g>
+
+  <!-- panah -->
+  <g stroke="#1f3a5f" stroke-width="2.5" marker-end="url(#arrow)">
+    <line x1="264" y1="395" x2="294" y2="395"/>
+    <line x1="504" y1="395" x2="534" y2="395"/>
+    <line x1="744" y1="395" x2="774" y2="395"/>
+    <line x1="984" y1="395" x2="1014" y2="395"/>
+  </g>
+
+  <text x="640" y="640" text-anchor="middle" font-size="17" fill="#6d6a64">Persamaan diferensial · kalibrasi parameter · kontrol optimal</text>
+</svg>
