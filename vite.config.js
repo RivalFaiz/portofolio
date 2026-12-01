@@ -6,6 +6,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   // imagetools: foto di src/assets dikecilkan & diubah ke WebP saat build (lihat src/lib/images.js)
+  // './' agar situs jalan di rivalfaiz.github.io/portofolio/ maupun di root (rute memakai hash)
+  base: './',
   plugins: [react(), tailwindcss(), imagetools()],
   resolve: {
     // '@/…' → src/. Root-relative ('/src') instead of an absolute path: on Windows an

@@ -8,9 +8,9 @@ export const profile = {
   role: { id: 'Lulusan Matematika, Universitas Diponegoro', en: 'Mathematics graduate, Universitas Diponegoro' },
   location: 'Semarang, Indonesia',
   email: 'rivalfaizf@gmail.com',
-  photo: '/profile/main.jpeg', // = public/profile/main.jpeg, dipakai apa adanya tanpa kompresi
+  photo: 'profile/main.jpeg', // = public/profile/main.jpeg, dipakai apa adanya tanpa kompresi
   // CV yang bisa diunduh (file ada di public/cv/), otomatis mengikuti bahasa yang dipilih
-  resumeUrl: { id: '/cv/CV_M_Rival_Faiz_Faturohman_ID.pdf', en: '/cv/CV_M_Rival_Faiz_Faturohman_EN.pdf' },
+  resumeUrl: { id: 'cv/CV_M_Rival_Faiz_Faturohman_ID.pdf', en: 'cv/CV_M_Rival_Faiz_Faturohman_EN.pdf' },
   github: 'https://github.com/rivalfaiz',
   linkedin: 'https://www.linkedin.com/in/m-rival-faiz-faturohman-0952612b2/',
   instagram: 'https://www.instagram.com/rivalfaizf/',

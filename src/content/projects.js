@@ -391,7 +391,7 @@ export const projects = [
       },
     ],
     links: [
-      { label: { id: 'Unduh workbook Excel', en: 'Download the Excel workbook' }, href: '/projects/churn/analisis-churn-telco.xlsx' },
+      { label: { id: 'Unduh workbook Excel', en: 'Download the Excel workbook' }, href: 'projects/churn/analisis-churn-telco.xlsx' },
       { label: { id: 'Dataset di Kaggle', en: 'Dataset on Kaggle' }, href: 'https://www.kaggle.com/datasets/blastchar/telco-customer-churn' },
     ],
   },
@@ -536,7 +536,7 @@ export const projects = [
         },
       },
     ],
-    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: '/projects/harga-rumah/notebook.html' }],
+    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/harga-rumah/notebook.html' }],
   },
 
   // ---------------------------------------------------------------- Sarang walet (computer vision)
@@ -614,7 +614,7 @@ export const projects = [
         },
       },
     ],
-    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: '/projects/sarang-walet/notebook.html' }],
+    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/sarang-walet/notebook.html' }],
   },
 
   // ---------------------------------------------------------------- COVID SIR
@@ -682,7 +682,7 @@ export const projects = [
         },
       },
     ],
-    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: '/projects/covid-sir/notebook.html' }],
+    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/covid-sir/notebook.html' }],
   },
 
   // ---------------------------------------------------------------- K-Means
@@ -764,7 +764,7 @@ export const projects = [
         },
       },
     ],
-    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: '/projects/kmeans/notebook.html' }],
+    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/kmeans/notebook.html' }],
   },
 
   // ---------------------------------------------------------------- Iris
@@ -830,7 +830,7 @@ export const projects = [
         },
       },
     ],
-    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: '/projects/iris/notebook.html' }],
+    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/iris/notebook.html' }],
   },
 
   // ---------------------------------------------------------------- Skripsi

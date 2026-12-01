@@ -3,7 +3,7 @@ import { profile } from '@/content/profile'
 import { ui } from '@/content/ui'
 import { useLang } from '@/lib/i18n'
 // Foto utama ada di public/profile/main.jpeg dan disajikan apa adanya (tidak dikompres ulang)
-const fotoHD = '/profile/main.jpeg'
+const fotoHD = 'profile/main.jpeg'
 import { Container } from '@/components/common'
 
 /* Ikon kecil (garis tipis, ukuran 18px) */
