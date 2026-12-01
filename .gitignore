@@ -24,13 +24,13 @@ dist-ssr
 *.sw?
 
 # Internship (PKL) source files: internal company data, never publish
-PKL/
+/PKL/
 
 # Model hasil training (besar, bisa dibuat ulang dari notebook)
 *.pt
 
 # CV berisi nomor HP - jangan di-upload
-CV/
+/CV/
 
 # Dokumen pribadi di root (nomor registrasi TOEFL) dan folder yang tidak terkait
 17 TOEFL M. RIVAL FAIZ FATUROHMAN.pdf
