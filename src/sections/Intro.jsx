@@ -5,6 +5,29 @@ import { useLang } from '@/lib/i18n'
 // Foto utama ada di public/profile/main.jpeg dan disajikan apa adanya (tidak dikompres ulang)
 const fotoHD = 'profile/main.jpeg'
 import { Container } from '@/components/common'
+import { education } from '@/content/education'
+
+/* Pendidikan: garis waktu tipis dengan titik emas, ditaruh di bawah foto */
+function Education({ className = '' }) {
+  const { t } = useLang()
+  return (
+    <section className={className}>
+      <h2 className="text-xs font-medium tracking-[0.16em] text-muted uppercase">{t(ui.education)}</h2>
+      <ol className="mt-4 space-y-5 border-l border-rule pl-5">
+        {education.map((ed) => (
+          <li key={ed.school} className="relative">
+            <span aria-hidden="true" className="absolute top-[0.45rem] left-[-1.47rem] size-1.75 rotate-45 bg-gold" />
+            <p className="font-medium leading-snug text-ink">{ed.school}</p>
+            <p className="mt-0.5 text-sm text-muted">
+              {t(ed.degree)} · {ed.period}
+            </p>
+            {ed.detail && <p className="mt-1 text-sm text-ink/70">{t(ed.detail)}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
 
 /* Ikon kecil (garis tipis, ukuran 18px) */
 const icons = {
@@ -161,6 +184,9 @@ export default function Intro() {
                 </a>
               ))}
           </div>
+
+          {/* Di HP kolom foto sempit, jadi pendidikan ditaruh di sini */}
+          <Education className="mt-10 md:hidden" />
         </div>
 
         {/* Foto */}
@@ -179,6 +205,7 @@ export default function Intro() {
               </>
             }
           />
+          <Education className="mx-auto mt-8 hidden w-full max-w-[21rem] md:block" />
         </div>
       </Container>
     </section>

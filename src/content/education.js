@@ -1,4 +1,4 @@
-// Tampil di tab Experience, di bawah daftar pengalaman.
+// Tampil di bagian utama (Intro), di bawah foto.
 export const education = [
   {
     school: 'Universitas Diponegoro',
