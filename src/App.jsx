@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import Header from './layout/Header'
 import Footer from './layout/Footer'
 import Intro from './sections/Intro'
+import Skills from './sections/Skills'
 import Portfolio from './sections/Portfolio'
 import DetailPage from './pages/DetailPage'
 import { useRoute } from './hooks/useRoute'
@@ -22,6 +23,7 @@ export default function App() {
       ) : (
         <main>
           <Intro />
+          <Skills />
           <Portfolio />
         </main>
       )}

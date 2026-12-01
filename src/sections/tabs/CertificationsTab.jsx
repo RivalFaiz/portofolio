@@ -1,11 +1,9 @@
 import { certifications } from '@/content/certifications'
-import { skills } from '@/content/skills'
 import { ui } from '@/content/ui'
 import { useLang } from '@/lib/i18n'
 import { thumb } from '@/lib/images'
 import { detailHref } from '@/lib/slug'
-import { CardLink, Item, OpenCue, Panel, WithSidebar } from '@/components/common'
-import { IconSpark } from '@/components/icons'
+import { CardLink, OpenCue } from '@/components/common'
 
 /* Gambar sertifikat. Kalau belum ada gambar, tampil skornya (mis. TOEFL) dengan latar lembut. */
 function CertMedia({ cert }) {
@@ -95,27 +93,14 @@ function CertCard({ cert }) {
   )
 }
 
+// Keahlian tidak lagi di sini, sekarang tampil sebagai bagian tersendiri di bawah perkenalan (sections/Skills.jsx)
 export default function CertificationsTab() {
   const { t } = useLang()
   return (
-    <WithSidebar
-      main={
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-          {certifications.map((c) => (
-            <CertCard key={t(c.name)} cert={c} />
-          ))}
-        </div>
-      }
-      side={
-        <Panel title={t(ui.skills)} icon={<IconSpark />}>
-          {skills.map(([group, items]) => (
-            <Item key={t(group)}>
-              <p className="text-sm font-semibold text-ink">{t(group)}</p>
-              <p className="mt-0.5 text-sm leading-relaxed text-ink/75">{t(items)}</p>
-            </Item>
-          ))}
-        </Panel>
-      }
-    />
+    <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      {certifications.map((c) => (
+        <CertCard key={t(c.name)} cert={c} />
+      ))}
+    </div>
   )
 }
