@@ -287,6 +287,90 @@ export const projects = [
     links: [],
   },
 
+  // ---------------------------------------------------------------- Harga rumah (ML)
+  {
+    kind: 'Machine Learning',
+    title: { id: 'Harga Rumah di Jakarta Selatan', en: 'House Prices in South Jakarta' },
+    purpose: {
+      id: 'Menyelesaikan salah satu tugas mata kuliah Metode Statistika Multivariat (2024).',
+      en: 'An assignment for the Multivariate Statistical Methods course (2024).',
+    },
+    category: 'Course project',
+    context: { id: 'Regresi linear dengan Python · 1.001 listing rumah', en: 'Linear regression in Python · 1,001 house listings' },
+    year: '2024',
+    desc: {
+      id: 'Memperkirakan harga rumah di Jakarta Selatan dari luas tanah, luas bangunan, jumlah kamar, dan garasi dengan regresi linear, dikerjakan di notebook Jupyter.',
+      en: 'Estimating house prices in South Jakarta from land area, building area, rooms and garage with linear regression, in a Jupyter notebook.',
+    },
+    overview: {
+      id: [
+        'Saya ingin tahu seberapa jauh harga rumah di Jakarta Selatan bisa ditebak hanya dari luas tanah, luas bangunan, jumlah kamar tidur dan kamar mandi, serta ada atau tidaknya garasi. Datanya 1.001 iklan rumah dari dataset publik.',
+        'Sebelum mulai, saya membuang 70 iklan yang dobel dan 7 rumah yang lebih mirip kos-kosan. Datanya lalu dibagi dua, sebagian untuk melatih model dan sebagian lagi untuk menguji tebakannya pada rumah yang belum pernah dilihat.',
+        'Modelnya regresi linear, salah satu model paling sederhana, karena hasilnya mudah dijelaskan. Misalnya, rumah dengan bangunan 10% lebih luas rata-rata harganya sekitar 6,6% lebih mahal, dan adanya garasi menambah harga sekitar 11%.',
+        'Ternyata ukuran rumah yang paling menentukan harga, terutama luas bangunan dan luas tanah. Jumlah kamar hampir tidak berpengaruh kalau luasnya sudah diketahui. Model ini bisa menjelaskan sekitar 77% perbedaan harga antar rumah, tapi tebakannya biasanya masih meleset sekitar 24%, karena data lokasi rumahnya tidak tersedia.',
+      ],
+      en: [
+        'I wanted to see how well you can guess the price of a house in South Jakarta just from its land area, building area, number of bedrooms and bathrooms, and whether it has a garage. The data is 1,001 house listings from a public dataset.',
+        'First I removed 70 duplicate listings and 7 houses that looked more like boarding houses. Then the data was split in two, one part to train the model and the other to test its guesses on houses it had never seen.',
+        'The model is linear regression, one of the simplest models there is, because its results are easy to explain. For example, a house with 10% more building area costs about 6.6% more on average, and a garage adds about 11%.',
+        'It turns out size matters most, especially building area and land area. The number of rooms hardly matters once you know the size. The model explains about 77% of the price differences between houses, but its guesses are still usually around 24% off, because the data has no information about location.',
+      ],
+    },
+    tools: ['Python', 'pandas', 'scikit-learn'],
+    cover: '/projects/harga-rumah/06-prediksi.png',
+    gallery: [
+      {
+        image: '/projects/harga-rumah/01-notebook.png',
+        title: 'Notebook',
+        text: {
+          id: 'Semua pekerjaan ada di satu notebook Jupyter, mulai dari membaca data, merapikan kolom, sampai membersihkan data yang tidak wajar. Setiap langkah diberi penjelasan singkat dalam bahasa Indonesia.',
+          en: 'All the work is in one Jupyter notebook, from reading the data and tidying the columns to cleaning out odd entries. Each step has a short explanation in Indonesian.',
+        },
+      },
+      {
+        image: '/projects/harga-rumah/02-distribusi.png',
+        title: { id: 'Harga yang timpang', en: 'Very uneven prices' },
+        text: {
+          id: 'Kebanyakan rumah harganya di bawah Rp20 miliar, tapi ada beberapa yang sampai ratusan miliar. Karena bedanya sangat jauh, harga diubah ke skala logaritma supaya rumah-rumah yang sangat mahal tidak mengacaukan model.',
+          en: 'Most houses cost less than Rp20 billion, but a few reach hundreds of billions. Because the gap is so large, prices were put on a logarithmic scale so the very expensive houses would not throw the model off.',
+        },
+      },
+      {
+        image: '/projects/harga-rumah/03-luas-vs-harga.png',
+        title: { id: 'Luas dibandingkan harga', en: 'Size against price' },
+        text: {
+          id: 'Grafik ini menunjukkan di mana rumah paling banyak berkumpul, makin gelap berarti makin banyak rumah. Terlihat jelas bahwa makin luas tanah dan bangunannya, makin mahal pula harganya, dan polanya cukup rapi untuk ditangkap model sederhana.',
+          en: 'This chart shows where most houses sit, with darker meaning more houses. It is clear that the bigger the land and building, the higher the price, and the pattern is tidy enough for a simple model to pick up.',
+        },
+      },
+      {
+        image: '/projects/harga-rumah/04-korelasi.png',
+        title: { id: 'Hubungan antar-variabel', en: 'How the variables relate' },
+        text: {
+          id: 'Angka di tabel ini menunjukkan seberapa kuat dua hal saling berkaitan, dari 0 sampai 1. Luas tanah dan luas bangunan paling erat hubungannya dengan harga (sekitar 0,85), sedangkan jumlah kamar dan garasi jauh lebih lemah.',
+          en: 'The numbers in this table show how strongly two things move together, from 0 to 1. Land area and building area are most closely linked to price (about 0.85), while the number of rooms and having a garage matter much less.',
+        },
+      },
+      {
+        image: '/projects/harga-rumah/05-outlier.png',
+        title: { id: 'Rumah dengan harga tidak wajar', en: 'Houses with unusual prices' },
+        text: {
+          id: 'Beberapa rumah punya harga per meter yang jauh lebih murah atau lebih mahal dari kebanyakan rumah. Saya sempat mencoba membuangnya, tapi ternyata tebakan model tidak jadi lebih baik. Jadi semua rumah tetap dipakai, dan modelnya tetap sederhana.',
+          en: 'A few houses have a price per square metre far below or above most others. I tried removing them, but the model\'s guesses did not get any better. So every house stayed in, and the model stayed simple.',
+        },
+      },
+      {
+        image: '/projects/harga-rumah/06-prediksi.png',
+        title: { id: 'Menguji tebakan model', en: 'Testing the model\'s guesses' },
+        text: {
+          id: 'Di grafik kiri, setiap titik adalah satu rumah yang belum pernah dilihat model. Makin dekat titiknya ke garis putus-putus, makin tepat tebakannya. Kebanyakan titik mengikuti garis itu, dan separuh tebakan meleset tidak lebih dari 24% dari harga sebenarnya.',
+          en: 'In the left chart, each dot is a house the model had never seen. The closer a dot is to the dashed line, the better the guess. Most dots follow the line, and half of the guesses are within 24% of the real price.',
+        },
+      },
+    ],
+    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/harga-rumah/notebook.html' }],
+  },
+
   // ---------------------------------------------------------------- Telco churn (Excel)
   {
     kind: 'Data Analysis',
@@ -453,90 +537,6 @@ export const projects = [
     links: [
       { label: { id: 'Dataset dari Microsoft', en: 'Dataset from Microsoft' }, href: 'https://learn.microsoft.com/en-us/power-bi/create-reports/sample-financial-download' },
     ],
-  },
-
-  // ---------------------------------------------------------------- Harga rumah (ML)
-  {
-    kind: 'Machine Learning',
-    title: { id: 'Harga Rumah di Jakarta Selatan', en: 'House Prices in South Jakarta' },
-    purpose: {
-      id: 'Menyelesaikan salah satu tugas mata kuliah Metode Statistika Multivariat (2024).',
-      en: 'An assignment for the Multivariate Statistical Methods course (2024).',
-    },
-    category: 'Course project',
-    context: { id: 'Regresi linear dengan Python · 1.001 listing rumah', en: 'Linear regression in Python · 1,001 house listings' },
-    year: '2024',
-    desc: {
-      id: 'Memperkirakan harga rumah di Jakarta Selatan dari luas tanah, luas bangunan, jumlah kamar, dan garasi dengan regresi linear, dikerjakan di notebook Jupyter.',
-      en: 'Estimating house prices in South Jakarta from land area, building area, rooms and garage with linear regression, in a Jupyter notebook.',
-    },
-    overview: {
-      id: [
-        'Saya ingin tahu seberapa jauh harga rumah di Jakarta Selatan bisa ditebak hanya dari luas tanah, luas bangunan, jumlah kamar tidur dan kamar mandi, serta ada atau tidaknya garasi. Datanya 1.001 iklan rumah dari dataset publik.',
-        'Sebelum mulai, saya membuang 70 iklan yang dobel dan 7 rumah yang lebih mirip kos-kosan. Datanya lalu dibagi dua, sebagian untuk melatih model dan sebagian lagi untuk menguji tebakannya pada rumah yang belum pernah dilihat.',
-        'Modelnya regresi linear, salah satu model paling sederhana, karena hasilnya mudah dijelaskan. Misalnya, rumah dengan bangunan 10% lebih luas rata-rata harganya sekitar 6,6% lebih mahal, dan adanya garasi menambah harga sekitar 11%.',
-        'Ternyata ukuran rumah yang paling menentukan harga, terutama luas bangunan dan luas tanah. Jumlah kamar hampir tidak berpengaruh kalau luasnya sudah diketahui. Model ini bisa menjelaskan sekitar 77% perbedaan harga antar rumah, tapi tebakannya biasanya masih meleset sekitar 24%, karena data lokasi rumahnya tidak tersedia.',
-      ],
-      en: [
-        'I wanted to see how well you can guess the price of a house in South Jakarta just from its land area, building area, number of bedrooms and bathrooms, and whether it has a garage. The data is 1,001 house listings from a public dataset.',
-        'First I removed 70 duplicate listings and 7 houses that looked more like boarding houses. Then the data was split in two, one part to train the model and the other to test its guesses on houses it had never seen.',
-        'The model is linear regression, one of the simplest models there is, because its results are easy to explain. For example, a house with 10% more building area costs about 6.6% more on average, and a garage adds about 11%.',
-        'It turns out size matters most, especially building area and land area. The number of rooms hardly matters once you know the size. The model explains about 77% of the price differences between houses, but its guesses are still usually around 24% off, because the data has no information about location.',
-      ],
-    },
-    tools: ['Python', 'pandas', 'scikit-learn'],
-    cover: '/projects/harga-rumah/06-prediksi.png',
-    gallery: [
-      {
-        image: '/projects/harga-rumah/01-notebook.png',
-        title: 'Notebook',
-        text: {
-          id: 'Semua pekerjaan ada di satu notebook Jupyter, mulai dari membaca data, merapikan kolom, sampai membersihkan data yang tidak wajar. Setiap langkah diberi penjelasan singkat dalam bahasa Indonesia.',
-          en: 'All the work is in one Jupyter notebook, from reading the data and tidying the columns to cleaning out odd entries. Each step has a short explanation in Indonesian.',
-        },
-      },
-      {
-        image: '/projects/harga-rumah/02-distribusi.png',
-        title: { id: 'Harga yang timpang', en: 'Very uneven prices' },
-        text: {
-          id: 'Kebanyakan rumah harganya di bawah Rp20 miliar, tapi ada beberapa yang sampai ratusan miliar. Karena bedanya sangat jauh, harga diubah ke skala logaritma supaya rumah-rumah yang sangat mahal tidak mengacaukan model.',
-          en: 'Most houses cost less than Rp20 billion, but a few reach hundreds of billions. Because the gap is so large, prices were put on a logarithmic scale so the very expensive houses would not throw the model off.',
-        },
-      },
-      {
-        image: '/projects/harga-rumah/03-luas-vs-harga.png',
-        title: { id: 'Luas dibandingkan harga', en: 'Size against price' },
-        text: {
-          id: 'Grafik ini menunjukkan di mana rumah paling banyak berkumpul, makin gelap berarti makin banyak rumah. Terlihat jelas bahwa makin luas tanah dan bangunannya, makin mahal pula harganya, dan polanya cukup rapi untuk ditangkap model sederhana.',
-          en: 'This chart shows where most houses sit, with darker meaning more houses. It is clear that the bigger the land and building, the higher the price, and the pattern is tidy enough for a simple model to pick up.',
-        },
-      },
-      {
-        image: '/projects/harga-rumah/04-korelasi.png',
-        title: { id: 'Hubungan antar-variabel', en: 'How the variables relate' },
-        text: {
-          id: 'Angka di tabel ini menunjukkan seberapa kuat dua hal saling berkaitan, dari 0 sampai 1. Luas tanah dan luas bangunan paling erat hubungannya dengan harga (sekitar 0,85), sedangkan jumlah kamar dan garasi jauh lebih lemah.',
-          en: 'The numbers in this table show how strongly two things move together, from 0 to 1. Land area and building area are most closely linked to price (about 0.85), while the number of rooms and having a garage matter much less.',
-        },
-      },
-      {
-        image: '/projects/harga-rumah/05-outlier.png',
-        title: { id: 'Rumah dengan harga tidak wajar', en: 'Houses with unusual prices' },
-        text: {
-          id: 'Beberapa rumah punya harga per meter yang jauh lebih murah atau lebih mahal dari kebanyakan rumah. Saya sempat mencoba membuangnya, tapi ternyata tebakan model tidak jadi lebih baik. Jadi semua rumah tetap dipakai, dan modelnya tetap sederhana.',
-          en: 'A few houses have a price per square metre far below or above most others. I tried removing them, but the model\'s guesses did not get any better. So every house stayed in, and the model stayed simple.',
-        },
-      },
-      {
-        image: '/projects/harga-rumah/06-prediksi.png',
-        title: { id: 'Menguji tebakan model', en: 'Testing the model\'s guesses' },
-        text: {
-          id: 'Di grafik kiri, setiap titik adalah satu rumah yang belum pernah dilihat model. Makin dekat titiknya ke garis putus-putus, makin tepat tebakannya. Kebanyakan titik mengikuti garis itu, dan separuh tebakan meleset tidak lebih dari 24% dari harga sebenarnya.',
-          en: 'In the left chart, each dot is a house the model had never seen. The closer a dot is to the dashed line, the better the guess. Most dots follow the line, and half of the guesses are within 24% of the real price.',
-        },
-      },
-    ],
-    links: [{ label: { id: 'Baca notebook-nya', en: 'Read the notebook' }, href: 'projects/harga-rumah/notebook.html' }],
   },
 
   // ---------------------------------------------------------------- Sarang walet (computer vision)
