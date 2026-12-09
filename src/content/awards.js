@@ -21,6 +21,7 @@
 //  ── FOTO (otomatis) ──
 //  Simpan foto di folder  src/assets/awards/  dengan nama diawali id penghargaannya:
 //    imc-2026-1.jpg, imc-2026-2.jpg, onmipa-2026-1.jpg, ...
+//    Beberapa foto untuk satu cerita: imc-2026-2a.jpg, imc-2026-2b.jpg (tampil bersusun atas-bawah)
 //  Foto pertama jadi gambar kartu (atau isi `cover: 6` supaya foto ke-6 yang dipakai di kartu);
 //  semua foto + penjelasannya tampil berurutan di halaman detail.
 //  Foto aslinya ada di folder Gambar/prestasi/.

@@ -13,21 +13,27 @@ function Walkthrough({ gallery }) {
         {gallery.map((g, i) => (
           <li key={g.image}>
             <figure>
-              <a
-                href={full(g.image)}
-                target="_blank"
-                rel="noreferrer"
-                className="block overflow-hidden rounded-2xl border border-rule bg-frame transition-opacity hover:opacity-95"
-                title={t(ui.openFull)}
-              >
-                {/* Foto potret dibatasi tingginya supaya tidak memenuhi layar; klik untuk ukuran penuh */}
-                <img
-                  src={full(g.image)}
-                  alt={g.title || `${t(ui.photo)} ${i + 1}`}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  className="mx-auto max-h-[80vh] w-full object-contain"
-                />
-              </a>
+              {/* Satu cerita bisa berisi beberapa foto; semuanya disusun atas-bawah agar tetap besar dan jelas */}
+              <div className="space-y-3">
+                {(g.images || [g.image]).map((src, j) => (
+                  <a
+                    key={src}
+                    href={full(src)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block overflow-hidden rounded-2xl border border-rule bg-frame transition-opacity hover:opacity-95"
+                    title={t(ui.openFull)}
+                  >
+                    {/* Foto potret dibatasi tingginya supaya tidak memenuhi layar; klik untuk ukuran penuh */}
+                    <img
+                      src={full(src)}
+                      alt={g.title ? (j ? `${g.title} (${j + 1})` : g.title) : `${t(ui.photo)} ${i + 1}`}
+                      loading={i === 0 && j === 0 ? 'eager' : 'lazy'}
+                      className="mx-auto max-h-[80vh] w-full object-contain"
+                    />
+                  </a>
+                ))}
+              </div>
               {(g.title || g.text) && (
                 <figcaption className="mt-5 grid gap-x-5 gap-y-1 sm:grid-cols-[2.75rem_1fr]">
                   <span className="font-serif text-2xl leading-none text-gold sm:pt-0.5">{String(i + 1).padStart(2, '0')}</span>

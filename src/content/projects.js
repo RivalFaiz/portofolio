@@ -200,6 +200,33 @@ export const projects = [
         'The rupiah figures in this portfolio (turnover, discounts and daily sales) have been changed to keep the company data confidential. The efficiency scores, classes and ranking of the departments are the same as in the original results.',
       ],
     },
+    // Rincian tugas selama PKL/intern: [judul, penjelasan]
+    tasks: {
+      id: [
+        ['Mengenal struktur toko', 'Mempelajari struktur toko yang terbagi menjadi empat divisi dan 24 departemen, termasuk perbedaan antara barang yang dibeli langsung oleh Matahari (direct purchase) dan barang titipan vendor (consignment).'],
+        ['Merapikan laporan penjualan harian', 'Merapikan dan menginput laporan penjualan harian ke dalam format Excel yang seragam, sehingga data setiap hari mudah dibaca dan siap diolah.'],
+        ['Merekap data per departemen', 'Menyusun laporan harian sepanjang 2024 menjadi rekap per departemen yang mencakup omzet, biaya diskon, jumlah pengunjung, dan capaian target penjualan.'],
+        ['Melengkapi data sumber daya', 'Mengumpulkan data jumlah karyawan dan luas area display (gross space) setiap departemen sebagai bahan perhitungan efisiensi.'],
+        ['Memeriksa kewajaran data', 'Mengamati pola omzet harian dan menemukan lonjakan besar pada Maret dan April karena Ramadan dan Idul Fitri. Kedua bulan tersebut tidak diikutkan agar penilaian tidak terdistorsi oleh momen musiman.'],
+        ['Berdiskusi dengan pihak operasional', 'Berdiskusi dengan pihak operasional toko untuk memahami isi data, termasuk alasan tiga departemen yang omzetnya hampir nol. Ketiganya kemudian dikeluarkan sehingga analisis berfokus pada 21 departemen.'],
+        ['Mengukur efisiensi departemen', 'Menghitung skor efisiensi 21 departemen dengan Data Envelopment Analysis model CCR dan BCC di DEAP 2.1, lalu memisahkan apakah ketidakefisienan berasal dari cara pengelolaan atau dari ukuran departemen.'],
+        ['Menyusun target perbaikan', 'Menghitung target jumlah karyawan, diskon, dan luas area display bagi departemen yang belum efisien, dengan departemen yang sudah efisien sebagai acuan.'],
+        ['Membuat workbook dan dashboard', 'Menggabungkan seluruh data, perhitungan, dan hasil analisis ke dalam satu workbook Excel yang dilengkapi dashboard ringkasan.'],
+        ['Melaporkan hasil', 'Menyusun laporan PKL dan mempresentasikannya pada seminar PKL tanggal 19 Mei 2025, dengan nilai akhir A.'],
+      ],
+      en: [
+        ['Learning how the store is organised', 'Studied the store structure of four divisions and 24 departments, including the difference between goods Matahari buys outright (direct purchase) and goods held on consignment from vendors.'],
+        ['Tidying the daily sales reports', 'Cleaned up and entered the daily sales reports into one consistent Excel format, so that each day of data was easy to read and ready to process.'],
+        ['Building per-department recaps', 'Turned a full year of 2024 daily reports into per-department recaps covering turnover, discount cost, visitor numbers and sales-target achievement.'],
+        ['Completing the resource data', 'Collected the number of staff and the display area (gross space) of each department as inputs for the efficiency calculation.'],
+        ['Checking the data for anomalies', 'Looked at the daily turnover pattern and found a large spike in March and April because of Ramadan and Eid. Those two months were left out so that seasonal peaks would not distort the results.'],
+        ['Discussing the data with store operations', 'Talked with the store operations team to understand the data, including why three departments had almost no turnover. Those three were then excluded, leaving 21 departments in the analysis.'],
+        ['Measuring department efficiency', 'Calculated efficiency scores for the 21 departments with Data Envelopment Analysis (CCR and BCC models) in DEAP 2.1, then separated whether inefficiency came from management or from department size.'],
+        ['Setting improvement targets', 'Worked out target staff numbers, discounts and display area for the inefficient departments, using the efficient departments as benchmarks.'],
+        ['Building the workbook and dashboard', 'Combined all the data, calculations and results into one Excel workbook with a summary dashboard.'],
+        ['Reporting the results', 'Wrote the PKL report and presented it at the PKL seminar on 19 May 2025, receiving a final grade of A.'],
+      ],
+    },
     tools: ['DEAP 2.1', 'Excel'],
     cover: '/projects/pkl-dea/10-dashboard.png',
     gallery: [

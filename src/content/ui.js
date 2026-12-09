@@ -27,6 +27,7 @@ export const ui = {
   showCredential: { id: 'Lihat kredensial', en: 'Show credential' },
   learned: { id: 'Yang saya pelajari', en: 'What I learned' },
   chapters: { id: 'Daftar bab', en: 'Chapters' },
+  tasks: { id: 'Rincian tugas selama PKL/intern', en: 'Tasks during the PKL/internship' },
 
   meta: {
     type: { id: 'Jenis', en: 'Type' },
