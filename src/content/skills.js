@@ -10,6 +10,7 @@ export const skillGroups = [
       { name: 'Power BI', logo: 'powerbi' },
       { name: 'SQL', logo: 'postgresql' },
       { name: 'Python', logo: 'python' },
+      { name: 'pandas', logo: 'pandas' },
       { name: 'NumPy', logo: 'numpy' },
       { name: 'R', logo: 'r' },
       { name: 'MATLAB', logo: 'matlab' },

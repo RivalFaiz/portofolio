@@ -1,7 +1,7 @@
 /* Logo keahlian. Sebagian besar dari Simple Icons (lisensi CC0), digambar dengan warna merek.
    Excel, Power BI, dan MATLAB tidak tersedia di Simple Icons, jadi dibuat sederhana di sini.
    Keahlian umum (statistika, problem solving, dll.) memakai ikon garis tipis berwarna navy. */
-import { siCss, siHtml5, siJavascript, siNextdotjs, siNumpy, siPostgresql, siPython, siR, siReact, siTypescript } from 'simple-icons'
+import { siCss, siHtml5, siJavascript, siNextdotjs, siNumpy, siPandas, siPostgresql, siPython, siR, siReact, siTypescript } from 'simple-icons'
 
 const brand = {
   css: siCss,
@@ -9,6 +9,7 @@ const brand = {
   javascript: siJavascript,
   nextjs: siNextdotjs,
   numpy: siNumpy,
+  pandas: siPandas,
   postgresql: siPostgresql,
   python: siPython,
   r: siR,
