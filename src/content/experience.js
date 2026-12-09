@@ -31,13 +31,13 @@ export const experience = [
     },
     points: {
       id: [
-        'Membantu pengelolaan data toko, terutama merapikan dan menginput laporan penjualan harian agar data rapi dan siap digunakan.',
+        'Membantu pengelolaan data toko, terutama menarik laporan penjualan harian dari sistem toko lalu merapikannya agar siap digunakan.',
         'Merekap laporan penjualan harian menjadi data per departemen yang mencakup omzet, biaya diskon, jumlah pengunjung, dan capaian target.',
         'Mengukur efisiensi 21 departemen dengan Data Envelopment Analysis, lalu menyusun target bagi departemen yang belum efisien. Hasilnya menunjukkan bahwa departemen pada kelompok terbawah berpotensi menghemat sekitar 18% dari total diskon tanpa menurunkan penjualan.',
         'Mempresentasikan hasil analisis pada seminar PKL tanggal 19 Mei 2025 dan memperoleh nilai A.',
       ],
       en: [
-        "Helped manage the store's data, mainly tidying up and entering the daily sales reports so they were clean and ready to use.",
+        "Helped manage the store's data, mainly pulling the daily sales reports from the store system and tidying them so they were ready to use.",
         'Turned the daily sales reports into per-department data covering turnover, discounts, visitor counts and sales-target achievement.',
         'Measured the efficiency of 21 departments with Data Envelopment Analysis (CCR and BCC models), then set input targets for the inefficient ones. The weakest group could have saved about 18% of all discounts without losing sales.',
         'Presented the results at the PKL seminar on 19 May 2025 and received an A.',
